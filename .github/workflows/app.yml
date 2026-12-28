@@ -1,0 +1,18 @@
+name: Make the Quest app
+on:
+  push:
+    paths: [.github/workflows/app.yml]
+  workflow_dispatch:
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: unzip -q app.zip -d app && bash app/make.sh
+        env:
+          KEY: ${{ secrets.KEY }}
+          V: ${{ github.run_number }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Last-Broadcast
+          path: Last-Broadcast.apk
